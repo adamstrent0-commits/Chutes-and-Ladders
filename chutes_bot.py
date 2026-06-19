@@ -200,11 +200,16 @@ def board_text():
     msg = "Current Board:\n\n"
 
     for index, (name, team) in enumerate(teams.items(), start=1):
-        msg += f"{index}. {team['color']} {name} Team: Tile {team['tile']} | Rollbacks: {team['rollbacks']}\n"
+        tile = team["tile"]
+        task = TILES[tile]["task"]
+
+        msg += (
+            f"{index}. {team['color']} {name} Team\n"
+            f"   Tile {tile} | Rollbacks: {team['rollbacks']}\n"
+            f"   Task: {task}\n\n"
+        )
 
     return msg
-
-
 async def post_board_update():
     global board_message_id
 
