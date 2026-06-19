@@ -201,7 +201,7 @@ def board_text():
 
     for index, (name, team) in enumerate(teams.items(), start=1):
         tile = team["tile"]
-        task = TILES[tile]["task"]
+        task = TILE_TASKS.get(tile, "Unknown Task")
 
         msg += (
             f"{index}. {team['color']} {name} Team\n"
@@ -210,6 +210,7 @@ def board_text():
         )
 
     return msg
+
 async def post_board_update():
     global board_message_id
 
